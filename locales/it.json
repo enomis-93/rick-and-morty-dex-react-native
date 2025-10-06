@@ -1,0 +1,64 @@
+{
+    "tabs_label": {
+        "characters": "Personaggi",
+        "settings": "Impostazioni"
+    },
+  "characters_page": {
+    "title": "Personaggi di Rick e Morty",
+    "search_placeholder": "Cerca personaggi...",
+    "search_button": "Cerca",
+    "status": {
+        "Alive": "Vivo",
+        "Dead": "Morto",
+        "unknown": "Sconosciuto"
+    },
+    "gender": {
+      "Male": "Maschio",
+      "Female": "Femmina",
+      "Genderless": "Senza Genere",
+      "unknown": "Sconosciuto"
+    },
+    "species": {
+        "Human": "Umano",
+        "Alien": "Alieno",
+        "Humanoid": "Umanoide",
+        "Poopybutthole": "Poopybutthole",
+        "Mythological Creature": "Creatura Mitologica",
+        "Animal": "Animale",
+        "Robot": "Robot",
+        "Cronenberg": "Cronenberg",
+        "Disease": "Malattia",
+        "Planet": "Pianeta",
+        "unknown": "Sconosciuto"
+    },
+    "description": "Esplora il mondo di Rick e Morty attraverso i suoi personaggi unici."
+  },
+   "character_details_page": {
+    "information":"Informazioni sul personaggio",
+    "species":"Specie",
+    "gender": "Genere",
+    "type": "Tipo",
+    "location_information": "Informazioni sulla posizione",
+    "origin": "Origine",
+    "last_known_location": "Ultima posizione nota",
+    "additional_informations": "Informazioni aggiuntive",
+    "creation_date": "Data di creazione",
+    "episodes": "Episodi",
+    "single_episode_text": "episodio",
+    "episodes_text": "episodi"
+  },
+  "settings_page": {
+    "title": "Impostazioni",
+    "dark_theme": "Tema Scuro",
+    "dark_theme_description": "Passa tra la modalità chiara e scura",
+    "appearance": "Aspetto",
+    "language_selection": "Selezione della Lingua",
+
+    "about_title": "Rick and Morty App",
+    "about_description": "Esplora il multiverso con Rick e Morty! Questa app utilizza l'API di Rick e Morty per mostrare informazioni su tutti i tuoi personaggi preferiti dello show.",
+    "built_with": "Realizzato con:",
+    "disclaimer": "Questa app non è affiliata con Adult Swim o i creatori di Rick e Morty. Tutti i dati dei personaggi sono forniti dall'API di Rick e Morty."
+  },
+  "characters": "Personaggi",
+  "search_placeholder": "Cerca personaggi..."
+}

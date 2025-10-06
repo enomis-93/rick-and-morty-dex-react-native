@@ -1,0 +1,64 @@
+{
+    "tabs_label": {
+        "characters": "Characters",
+        "settings": "Settings"
+    },
+  "characters_page": {
+    "title": "Rick and Morty Characters",
+    "search_placeholder": "Search characters...",
+    "search_button": "Search",
+    "status": {
+        "Alive": "Alive",
+        "Dead": "Dead",
+        "unknown": "Unknown"
+    },
+     "gender": {
+      "Male": "Male",
+      "Female": "Female",
+      "Genderless": "Genderless",
+      "unknown": "Unknown"
+    },
+    "species": {
+        "Human": "Human",
+        "Alien": "Alien",
+        "Humanoid": "Humanoid",
+        "Poopybutthole": "Poopybutthole",
+        "Mythological Creature": "Mythological Creature",
+        "Animal": "Animal",
+        "Robot": "Robot",
+        "Cronenberg": "Cronenberg",
+        "Disease": "Disease",
+        "Planet": "Planet",
+        "unknown": "Unknown"
+    },
+    "description": "Explore the world of Rick and Morty through its unique characters."
+  },
+  "character_details_page": {
+    "information":"Character information",
+    "species":"Species",
+    "gender": "Gender",
+    "type": "Type",
+    "location_information": "Location Information",
+    "origin": "Origin",
+    "last_known_location": "Last Known Location",
+    "additional_informations": "Additional Informations",
+    "creation_date": "Creation Date",
+    "episodes": "Episodes",
+    "single_episode_text": "episode",
+    "episodes_text": "episodes"
+  },
+   "settings_page": {
+    "title": "Settings",
+    "dark_theme": "Dark Theme",
+    "dark_theme_description": "Toggle between light and dark mode",
+    "appearance": "Appearance",
+    "language_selection": "Language Selection",
+
+    "about_title": "Rick and Morty App",
+    "about_description": "Explore the multiverse with Rick and Morty! This app uses the Rick and Morty API to display information about all your favorite characters from the show.",
+    "built_with": "Built with:",
+    "disclaimer": "This app is not affiliated with Adult Swim or the creators of Rick and Morty. All character data is provided by the Rick and Morty API."
+  },
+  "characters": "Characters",
+  "search_placeholder": "Search characters..."
+}

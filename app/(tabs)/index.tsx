@@ -1,98 +1,225 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Character } from '@/interfaces/characters.interfaces';
+import { fetchCharactersRequest, setSearchQuery } from '@/store/slices/charactersSlice';
+import { RootState } from '@/store/store';
+import {
+  Avatar,
+  Button,
+  Card,
+  Input,
+  Layout,
+  Text,
+  ThemeType,
+  useTheme
+} from '@ui-kitten/components';
+import { router, type RelativePathString } from 'expo-router';
+import { Search } from 'lucide-react-native';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function CharactersScreen() {
+  const dispatch = useDispatch();
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+
+  const { characters, loading, currentPage, haveMoreResults, error } = useSelector((state: RootState) => state.characters);
+  const [localSearchQuery, setLocalSearchQuery] = useState('');
+
+  const CARD_WIDTH = (width - 48) / 2;
+
+  useEffect(() => {
+    dispatch(fetchCharactersRequest({ page: 1 }));
+  }, [dispatch]);
+
+  const handleSearch = () => {
+    dispatch(setSearchQuery(localSearchQuery));
+    dispatch(fetchCharactersRequest({ page: 1, name: localSearchQuery }));
+  };
+
+  const loadMore = () => {
+    console.log('Load more triggered');
+    console.log('Current page:', currentPage);
+    if (!loading && haveMoreResults) {
+      dispatch(fetchCharactersRequest({ page: currentPage + 1, name: localSearchQuery }));
+    }
+  };
+
+  const handleCharacterPress = (character: Character) => {
+    router.push(`/character/${character.id}` as RelativePathString);
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Alive':
+        return theme['color-success-500'];
+      case 'Dead':
+        return theme['color-danger-500'];
+      default:
+        return theme['color-warning-500'];
+    }
+  };
+
+  const renderCharacterCard = ({ item }: { item: Character }) => (
+    <Card
+      style={[dynamicStyles(theme).characterCard, { width: CARD_WIDTH }]}
+      onPress={() => handleCharacterPress(item)}
+    >
+      <View style={dynamicStyles(theme).cardContent}>
+        <Avatar
+          source={{ uri: item.image }}
+          size="giant"
+          style={dynamicStyles(theme).avatar}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+        <Text category="h6" style={dynamicStyles(theme).characterName} numberOfLines={1}>
+          {item.name}
+        </Text>
+        <View style={dynamicStyles(theme).statusContainer}>
+          <View
+            style={[
+              dynamicStyles(theme).statusDot,
+              { backgroundColor: getStatusColor(item.status) }
+            ]}
+          />
+          <Text category="c1" appearance="hint">
+            {t('characters_page.status.' + item.status)} - {t('characters_page.species.' + item.species)}
+          </Text>
+        </View>
+        <Text category="c2" appearance="hint" numberOfLines={1}>
+          {item.location.name}
+        </Text>
+      </View>
+    </Card>
+  );
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <Layout style={[dynamicStyles(theme).container, { paddingTop: insets.top }]}>
+        <View style={dynamicStyles(theme).header}>
+          <Text category="h4" style={dynamicStyles(theme).title}>
+            {t('characters_page.title')}
+          </Text>
+          <View style={dynamicStyles(theme).searchContainer}>
+            <Input
+              placeholder={t('characters_page.search_placeholder')}
+              value={localSearchQuery}
+              onChangeText={setLocalSearchQuery}
+              accessoryLeft={(props) => <Search color={theme['text-basic-color']} {...props} size={20} />}
+              accessoryRight={() => (
+                <Button
+                  size="small"
+                  onPress={handleSearch}
+                  disabled={loading}
+                >
+                  <Text>{t('characters_page.search_button')}</Text>
+                </Button>
+              )}
+              style={dynamicStyles(theme).searchInput}
+              onSubmitEditing={handleSearch}
+            />
+          </View>
+        </View>
+
+        {error ? (
+          <Layout style={dynamicStyles(theme).errorContainer}>
+            <Text category="h6" status="danger">
+              Error: {error}
+            </Text>
+            <Button
+              style={dynamicStyles(theme).retryButton}
+              onPress={() => dispatch(fetchCharactersRequest({ page: 1 }))}
+            >
+              <Text>Retry</Text>
+            </Button>
+          </Layout>
+        ) : (
+          <FlatList
+            data={characters}
+            renderItem={renderCharacterCard}
+            keyExtractor={(item) => item.id.toString()}
+            numColumns={2}
+            contentContainerStyle={dynamicStyles(theme).listContainer}
+            columnWrapperStyle={dynamicStyles(theme).row}
+            showsVerticalScrollIndicator={false}
+            onEndReached={loadMore}
+            onEndReachedThreshold={0.5}
+          />
+        )}
+    </Layout>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+const dynamicStyles = (theme: ThemeType) => 
+  StyleSheet.create({
+  container: {
+    flex: 1,
   },
-  stepContainer: {
-    gap: 8,
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    marginTop: 16,
+  },
+  header: {
+    padding: 16,
+  },
+  title: {
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  searchContainer: {
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  searchInput: {
+    marginBottom: 8,
+  },
+  listContainer: {
+    padding: 16,
+  },
+  row: {
+    justifyContent: 'space-between',
+  },
+  characterCard: {
+    marginBottom: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: theme['border-basic-color-1'],
+    backgroundColor: theme['background-basic-color-2'],
+  },
+  cardContent: {
+    alignItems: 'center',
+    padding: 8,
+  },
+  avatar: {
+    marginBottom: 8,
+  },
+  characterName: {
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  statusContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  statusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginRight: 6,
+  },
+  errorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  retryButton: {
+    marginTop: 16,
   },
 });

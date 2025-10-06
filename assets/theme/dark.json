@@ -1,0 +1,29 @@
+{
+  "color-primary-100": "#E0E7FF",
+  "color-primary-200": "#C7D2FE",
+  "color-primary-300": "#A5B4FC",
+  "color-primary-400": "#818CF8",
+  "color-primary-500": "#6366F1",
+  "color-primary-600": "#4F46E5",
+  "color-primary-700": "#4338CA",
+  "color-primary-800": "#3730A3",
+  "color-primary-900": "#312E81",
+
+  "color-success-500": "#4ADE80",
+  "color-info-500": "#38BDF8",
+  "color-warning-500": "#FBBF24",
+  "color-danger-500": "#F87171",
+
+  "background-basic-color-1": "#121212",
+  "background-basic-color-2": "#1E1E1E",
+  "background-basic-color-3": "#2A2A2A",
+  "background-basic-color-4": "#333333",
+
+  "text-basic-color": "#F5F5F5",
+  "text-hint-color": "#A1A1AA",
+  "text-disabled-color": "#737373",
+
+  "border-basic-color-1": "#3A3A3A",
+  "border-basic-color-2": "#4A4A4A",
+  "border-basic-color-3": "#5A5A5A"
+}
